@@ -1,0 +1,413 @@
+// ═══════════════════════════════════════════════════════════
+// MAIN.SCSS - LANDING PAGE O REI LEÃO
+// ═══════════════════════════════════════════════════════════
+
+// ═══════════════════════════════════════════════════════════
+// VARIÁVEIS
+// ═══════════════════════════════════════════════════════════
+
+$primary-color: #FFD700;
+$secondary-color: #8B4513;
+$accent-color: #DC143C;
+$text-color: #333;
+$light-bg: #f5f5f5;
+$dark-bg: #1a1a1a;
+$white: #ffffff;
+
+$font-primary: 'Avenir', sans-serif;
+$font-size-base: 16px;
+$font-size-large: 24px;
+$font-size-xl: 48px;
+
+$spacing-xs: 8px;
+$spacing-sm: 16px;
+$spacing-md: 24px;
+$spacing-lg: 32px;
+$spacing-xl: 56px;
+
+$border-radius: 8px;
+$transition: all 0.3s ease;
+
+// ═══════════════════════════════════════════════════════════
+// RESET GLOBAL
+// ═══════════════════════════════════════════════════════════
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: $font-primary;
+    color: $text-color;
+    line-height: 1.6;
+    background-color: $white;
+}
+
+// ═══════════════════════════════════════════════════════════
+// HEADER / NAVBAR
+// ═══════════════════════════════════════════════════════════
+
+.header {
+    background-color: rgba(26, 26, 26, 0.95);
+    padding: $spacing-md 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+
+    &__container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 $spacing-md;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    &__logo-image {
+        height: 40px;
+        width: auto;
+    }
+
+    &__nav-list {
+        list-style: none;
+        display: flex;
+        gap: $spacing-lg;
+    }
+
+    &__nav-link {
+        color: $white;
+        text-decoration: none;
+        font-weight: bold;
+        transition: $transition;
+
+        &:hover {
+            color: $primary-color;
+        }
+    }
+}
+
+// ═══════════════════════════════════════════════════════════
+// HERO SECTION
+// ═══════════════════════════════════════════════════════════
+
+.hero {
+    background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+                url('../images/hero_desktop.jpeg') center/cover no-repeat;
+    height: 600px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: $white;
+    text-align: center;
+
+    &__container {
+        max-width: 1200px;
+        width: 100%;
+        padding: 0 $spacing-md;
+    }
+
+    &__content {
+        animation: fadeInUp 1s ease-out;
+    }
+
+    &__title {
+        font-size: $font-size-xl;
+        font-weight: bold;
+        margin-bottom: $spacing-md;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+    }
+
+    &__subtitle {
+        font-size: $font-size-large;
+        margin-bottom: $spacing-lg;
+        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.7);
+    }
+
+    &__button {
+        background-color: $primary-color;
+        color: $dark-bg;
+        border: none;
+        padding: $spacing-sm $spacing-lg;
+        font-size: $font-size-base;
+        font-weight: bold;
+        border-radius: $border-radius;
+        cursor: pointer;
+        transition: $transition;
+
+        &:hover {
+            background-color: #E6C200;
+            transform: scale(1.05);
+        }
+    }
+}
+
+// ═══════════════════════════════════════════════════════════
+// SINOPSE SECTION
+// ═══════════════════════════════════════════════════════════
+
+.sinopse {
+    background-color: $light-bg;
+    padding: $spacing-xl $spacing-md;
+
+    &__container {
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    &__title {
+        font-size: $font-size-large;
+        font-weight: bold;
+        margin-bottom: $spacing-md;
+        color: $secondary-color;
+    }
+
+    &__text {
+        font-size: $font-size-base;
+        line-height: 1.8;
+        color: $text-color;
+    }
+}
+
+// ═══════════════════════════════════════════════════════════
+// ELENCO SECTION
+// ═══════════════════════════════════════════════════════════
+
+.elenco {
+    padding: $spacing-xl $spacing-md;
+
+    &__container {
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    &__title {
+        font-size: $font-size-large;
+        font-weight: bold;
+        margin-bottom: $spacing-lg;
+        text-align: center;
+        color: $secondary-color;
+    }
+
+    &__grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: $spacing-lg;
+    }
+
+    &__card {
+        background-color: $white;
+        border-radius: $border-radius;
+        overflow: hidden;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        transition: $transition;
+
+        &:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+    }
+
+    &__card-image {
+        width: 100%;
+        height: 200px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    &__card-name {
+        padding: $spacing-md;
+        font-size: $font-size-base;
+        font-weight: bold;
+        color: $secondary-color;
+    }
+
+    &__card-actor {
+        padding: 0 $spacing-md $spacing-md;
+        font-size: 14px;
+        color: #666;
+    }
+}
+
+// ═══════════════════════════════════════════════════════════
+// ASSISTA SECTION
+// ═══════════════════════════════════════════════════════════
+
+.assista {
+    background-color: $light-bg;
+    padding: $spacing-xl $spacing-md;
+
+    &__container {
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    &__title {
+        font-size: $font-size-large;
+        font-weight: bold;
+        margin-bottom: $spacing-lg;
+        text-align: center;
+        color: $secondary-color;
+    }
+
+    &__grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: $spacing-lg;
+    }
+
+    &__card {
+        background-color: $white;
+        padding: $spacing-lg;
+        border-radius: $border-radius;
+        text-align: center;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        transition: $transition;
+
+        &:hover {
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+            transform: translateY(-5px);
+        }
+    }
+
+    &__icon {
+        font-size: 48px;
+        margin-bottom: $spacing-md;
+    }
+
+    &__card-title {
+        font-size: $font-size-base;
+        font-weight: bold;
+        margin-bottom: $spacing-sm;
+        color: $secondary-color;
+    }
+
+    &__card-text {
+        font-size: 14px;
+        color: #666;
+    }
+}
+
+// ═══════════════════════════════════════════════════════════
+// FOOTER
+// ═══════════════════════════════════════════════════════════
+
+.footer {
+    background-color: $dark-bg;
+    color: $white;
+    padding: $spacing-lg $spacing-md;
+    text-align: center;
+
+    &__container {
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    &__text {
+        font-size: 14px;
+        margin-bottom: $spacing-sm;
+    }
+
+    &__contact {
+        font-size: 14px;
+        color: $primary-color;
+    }
+}
+
+// ═══════════════════════════════════════════════════════════
+// ANIMAÇÕES
+// ═══════════════════════════════════════════════════════════
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+// ═══════════════════════════════════════════════════════════
+// RESPONSIVIDADE
+// ═══════════════════════════════════════════════════════════
+
+@media screen and (max-width: 768px) {
+    .header {
+        &__nav-list {
+            gap: $spacing-md;
+        }
+    }
+
+    .hero {
+        height: 400px;
+        background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+                          url('../images/hero_tablet.jpg') center/cover no-repeat;
+
+        &__title {
+            font-size: 36px;
+        }
+
+        &__subtitle {
+            font-size: 18px;
+        }
+    }
+
+    .elenco__grid,
+    .assista__grid {
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .header {
+        &__container {
+            flex-direction: column;
+            gap: $spacing-md;
+        }
+
+        &__nav-list {
+            flex-direction: column;
+            gap: $spacing-sm;
+            text-align: center;
+        }
+    }
+
+    .hero {
+        height: 300px;
+        background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+                          url('../images/hero_celular.jpeg') center/cover no-repeat;
+
+        &__title {
+            font-size: 28px;
+        }
+
+        &__subtitle {
+            font-size: 16px;
+        }
+
+        &__button {
+            padding: $spacing-sm $spacing-md;
+            font-size: 14px;
+        }
+    }
+
+    .sinopse,
+    .elenco,
+    .assista {
+        padding: $spacing-lg $spacing-sm;
+    }
+
+    .elenco__grid,
+    .assista__grid {
+        grid-template-columns: 1fr;
+    }
+}
